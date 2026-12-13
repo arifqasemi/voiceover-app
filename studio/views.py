@@ -21,12 +21,33 @@ def info(request):
     reference = settings.BASE_DIR / "voiceover.mp3"
 
     start = time.time()
-    wav = model.generate(
-        "In the early 1980s, Gardner was trying to enter the world of finance in San Francisco. He was also raising his young son, Chris Jr., and for a period, the two experienced homelessness. During the day, Gardner pursued a place in a stockbroker training program. At night, he searched for somewhere they could safely stay.",
-        audio_prompt_path=str(reference),
-            exaggeration=0.3,   # emotional intensity, default 0.5
-    cfg_weight=0.3,     # lower often gives slower pacing, default 0.5
+    text = """
+    He spent nearly fifty years in prison.
 
+    And now...
+    he was finally going home.
+
+    But after decades behind bars,
+    freedom wasn't exactly what he had imagined.
+
+    The world had changed.
+
+    And outside those prison gates,
+    there might be no one waiting for him.
+
+    No family.
+    No ride.
+    No phone.
+
+    And no clear idea...
+    of what would happen next.
+    """
+
+    wav = model.generate(
+        text,
+        audio_prompt_path=str(reference),
+        exaggeration=0.25,
+        cfg_weight=0.45,
     )
     seconds = time.time() - start
 
